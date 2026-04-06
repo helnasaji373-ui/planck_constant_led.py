@@ -1,0 +1,29 @@
+import numpy as np
+import matplotlib.pyplot as plt
+# Data
+x = (np.array([612, 577, 546, 436]) * 1e-9)**(-1) # 1/λ
+y = np.array([1.8, 2.0, 2.2, 2.7]) # LED voltages
+# Manual linear regression
+n = len(x)
+sumx = 0.0; sumy = 0.0; sumxx = 0.0; sumxy = 0.0
+for i in range(n):
+ sumx += x[i]
+ sumy += y[i]
+ sumxx += x[i] * x[i]
+ sumxy += x[i] * y[i]
+m = (n * sumxy - sumx * sumy) / (n * sumxx - sumx * sumx)
+c = (sumy - m * sumx) / n
+# Planck's constant: h = (m * e) / c
+h = (1.6e-19) * m / (3e8)
+print("Planck's Constant, h =", h)
+# Fitted line
+yfit = np.zeros(n)
+for i in range(n):
+ yfit[i] = m * x[i] + c
+# Plot
+plt.plot(x, y, 'ro', label='Data')
+plt.plot(x, yfit, 'b', label='Linear Fit')
+plt.xlabel('1/λ (m⁻¹)')
+plt.ylabel('Voltage (V)')
+plt.legend()
+plt.show()
